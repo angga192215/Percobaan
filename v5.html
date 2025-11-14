@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRUKTUR KELOMPOK</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000 url("https://files.catbox.moe/fygkhv.jpg") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .intro {
+      position: absolute;
+      color: #00bfff;
+      font-size: 40px;
+      font-weight: bold;
+      text-align: center;
+      opacity: 0;
+      line-height: 1.6;
+      white-space: pre-line;
+      text-shadow: 0 0 10px #00bfff, 0 0 20px #00bfff, 0 0 40px #00bfff;
+      animation: slideUpFade 7s ease-in-out forwards;
+      z-index: 2;
+    }
+
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(100px) scale(0.9); }
+      20% { opacity: 1; transform: translateY(0) scale(1); }
+      60% { opacity: 1; transform: translateY(-20px) scale(1.02); }
+      100% { opacity: 0; transform: translateY(-100px) scale(1.1); }
+    }
+
+    video {
+      opacity: 0;
+      width: 100%;
+      max-width: 720px;
+      border-radius: 12px;
+      transition: opacity 1s ease-in-out;
+      z-index: 3;
+      box-shadow: 0 0 20px #00bfff55;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO INTRO -->
+  <audio id="introAudio" src="https://files.catbox.moe/p42ght.mp3" autoplay muted></audio>
+
+  <!-- TEKS INTRO -->
+  <div class="intro">
+STRUKTUR KELOMPOK
+<br>BAGUS
+<br>HAIKAL
+<br>ANGGA
+<br>NAUFAL
+  </div>
+
+  <!-- VIDEO UTAMA -->
+  <video id="myVideo" playsinline preload="auto" controls muted>
+    <source src="https://files.catbox.moe/biplpx.mp4" type="video/mp4">
+  </video>
+
+  <script>
+    const introAudio = document.getElementById("introAudio");
+    const video = document.getElementById("myVideo");
+
+    // Autoplay musik intro (fallback jika diblokir)
+    introAudio.play().catch(() => {
+      document.body.addEventListener("click", () => introAudio.play(), { once: true });
+    });
+
+    // Setelah intro selesai (7 detik)
+    setTimeout(() => {
+
+      // Stop musik intro
+      introAudio.pause();
+      introAudio.currentTime = 0;
+
+      // Tampilkan video
+      video.style.opacity = "1";
+
+      // Coba autoplay video
+      video.play().catch(() => {
+        document.body.addEventListener("click", () => video.play(), { once: true });
+      });
+
+    }, 7000);
+  </script>
+
+</body>
+</html>
